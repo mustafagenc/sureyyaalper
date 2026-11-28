@@ -1,7 +1,8 @@
-packages:
-    - ./
-
-onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
-  - sharp
-  - unrs-resolver
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+# Güvenlik düzeltmeleri: üst paketler henüz yükseltmediği için alt bağımlılıklar zorlanır.
+overrides:
+  dompurify: ^3.4.17
+  happy-dom: ^21.0.4

@@ -1,0 +1,173 @@
+/* Eser detay sayfası stilleri (.eser-detay-sayfa altında kapsanır) */
+.eser-detay-sayfa {
+  display: contents;
+
+  .eser-detay { padding: 40px 0 92px; }
+
+  .crumb {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .crumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .eser-izgara {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.95fr);
+    gap: 52px;
+    align-items: start;
+  }
+
+  .eser-cerceve {
+    margin: 0;
+    background: rgba(32, 5, 16, 0.68);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 22px;
+    position: relative;
+  }
+
+  .eser-tetik {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .eser-tetik img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 76vh;
+    object-fit: contain;
+    border-radius: 10px;
+    margin: 0 auto;
+    transition: transform 0.4s ease;
+  }
+  .eser-tetik:hover img { transform: scale(1.015); }
+
+  .eser-ipucu {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .eser-bilgi h1 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.2;
+    background-image: var(--gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eser-sanatci {
+    margin-top: 8px;
+    font-size: 14.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .eser-etiketler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .eser-etiket {
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    padding: 3px 14px;
+    font-size: 13.5px;
+    color: var(--gold-light);
+    background: rgba(196, 164, 71, 0.12);
+  }
+
+  .eser-aciklama {
+    margin: 22px 0 0;
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .eser-kunye {
+    margin: 26px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 22px;
+    font-size: 15px;
+  }
+  .eser-kunye dt {
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .eser-kunye dd {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .eser-sor {
+    display: inline-flex;
+    margin-top: 28px;
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 11px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gold);
+    background: rgba(66, 11, 32, 0.4);
+    transition: 0.2s;
+  }
+  .eser-sor:hover {
+    background: var(--gold);
+    color: #2D0B1F;
+  }
+
+  .eser-gezinti {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .eser-gezinti a {
+    display: block;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: rgba(66, 11, 32, 0.5);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .eser-gezinti a:hover { border-color: var(--gold); background: rgba(96, 14, 46, 0.65); }
+  .eser-gezinti a.next { text-align: end; }
+  .eser-gezinti small {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .eser-gezinti b {
+    font-size: 19px;
+    color: var(--head);
+  }
+
+  @media (max-width: 900px) {
+    .eser-izgara { grid-template-columns: 1fr; gap: 32px; }
+    .eser-cerceve { padding: 14px; }
+    .eser-gezinti { grid-template-columns: 1fr; gap: 12px; }
+    .eser-gezinti a.next { text-align: start; }
+  }
+}

@@ -1,0 +1,299 @@
+/* Süreyya Alper — Hakkında Sayfası Özel Tasarımı (.hayati-page) */
+.hayati-page {
+  padding-bottom: 88px;
+}
+
+/* 1. Sanatçı Profil Kartı */
+.hayati-hero-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 44px;
+  align-items: center;
+  background: rgba(96, 14, 46, 0.58);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  padding: 36px;
+  margin-top: 8px;
+}
+
+.hayati-portrait {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(196, 164, 71, 0.45);
+  background: #2D0B1F;
+}
+.hayati-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.hayati-hero-content .roles-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(196, 164, 71, 0.14);
+  border: 1px solid var(--line-strong);
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.hayati-hero-content h2 {
+  font-size: clamp(28px, 3.6vw, 40px);
+  margin-bottom: 14px;
+}
+
+.hayati-hero-content .lead {
+  font-size: 17.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  margin: 0 0 24px;
+}
+
+/* Künye Kutucukları (Izgara Kartlar) */
+.hayati-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hayati-fact-box {
+  background: rgba(66, 11, 32, 0.68);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+}
+
+.hayati-fact-box .lbl {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.hayati-fact-box .val {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* 2. Bölümler — Modern Kart Akışı */
+.hayati-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.hayati-sec-card {
+  background: rgba(66, 11, 32, 0.62);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 34px 38px;
+  transition: border-color 0.25s ease;
+}
+
+.hayati-sec-card:hover {
+  border-color: var(--line-strong);
+}
+
+.hayati-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hayati-sec-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(196, 164, 71, 0.16);
+  border: 1px solid var(--line-strong);
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.hayati-sec-head h2 {
+  font-size: clamp(22px, 2.6vw, 27px);
+  color: var(--gold-light);
+}
+
+.hayati-sec-body {
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.hayati-sec-body p {
+  margin: 0 0 16px;
+}
+.hayati-sec-body p:last-child {
+  margin-bottom: 0;
+}
+
+.hayati-sec-body h3 {
+  font-size: 20px;
+  margin: 22px 0 10px;
+  color: var(--head);
+}
+
+/* Öne çıkan söz bloğu */
+.hayati-sec-body .pull {
+  margin: 22px 0;
+  padding: 18px 24px;
+  background: rgba(96, 14, 46, 0.6);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 12px;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 19.5px;
+  line-height: 1.55;
+  color: var(--head);
+}
+
+/* Hoca / İcazet Kartları (Üstü altın şeritli modern kartlar) */
+.hayati-masters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0 8px;
+}
+
+.hayati-master-card {
+  background: rgba(96, 14, 46, 0.55);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.hayati-master-card .alan {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.hayati-master-card h3 {
+  font-size: 19px;
+  color: var(--head);
+  margin: 0 0 8px;
+}
+
+.hayati-master-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Yayınlar ve Sergiler Listesi — Modern İki Sütunlu Kart Rozetleri */
+.hayati-sec-body ul {
+  list-style: none;
+  margin: 18px 0 6px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hayati-sec-body ul li {
+  background: rgba(96, 14, 46, 0.42);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hayati-sec-body ul li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.hayati-sec-links {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 3. Alt Sanat Sözü & Aksiyon Kartı */
+.hayati-quote-banner {
+  margin-top: 36px;
+  background: linear-gradient(135deg, rgba(96, 14, 46, 0.78), rgba(45, 11, 31, 0.85));
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.hayati-quote-banner blockquote {
+  margin: 0 auto 24px;
+  max-width: 52ch;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.6vw, 25px);
+  line-height: 1.5;
+  color: var(--gold-light);
+}
+
+.hayati-quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .hayati-hero-card {
+    grid-template-columns: 1fr;
+    padding: 26px 22px;
+    gap: 28px;
+  }
+  .hayati-portrait {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .hayati-masters-grid {
+    grid-template-columns: 1fr;
+  }
+  .hayati-sec-body ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hayati-facts-grid {
+    grid-template-columns: 1fr;
+  }
+  .hayati-sec-card {
+    padding: 24px 20px;
+  }
+}

@@ -1,0 +1,341 @@
+/* Süreyya Alper — İletişim ve Aydınlatma Özel Tasarımı */
+.iletisim-page {
+  padding-bottom: 92px;
+}
+
+/* 1. Doğrudan İletişim Kanalları (3'lü Modern İkon Kartları) */
+.iletisim-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 980px;
+  margin: 4px auto 36px;
+}
+
+.channel-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(96, 14, 46, 0.58);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 22px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+a.channel-card:hover {
+  border-color: var(--gold);
+  background: rgba(96, 14, 46, 0.78);
+}
+
+.channel-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(196, 164, 71, 0.18);
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.channel-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.channel-info .lbl {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+
+.channel-info .val {
+  font-size: 15.5px;
+  color: var(--head);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.channel-socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.channel-socials a {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(196, 164, 71, 0.18);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  transition: 0.2s;
+}
+
+.channel-socials a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #2D0B1F;
+}
+
+.channel-socials svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 2. Merkezî Form Kartı (Orijinal sureyyaalper form estetiğinde) */
+.iletisim-form-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.iletisim-page .card {
+  background: rgba(96, 14, 46, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 38px 40px 36px;
+}
+
+.iletisim-page .card-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.iletisim-page .card-head h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.iletisim-page .card-head p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.iletisim-page .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.iletisim-page .field {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.iletisim-page label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 7px;
+}
+
+.iletisim-page label .opt {
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 12.5px;
+}
+
+.iletisim-page input:not([type="checkbox"]),
+.iletisim-page select,
+.iletisim-page textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 15.5px;
+  color: #fff;
+  background: rgba(66, 11, 32, 0.88);
+  border: 1px solid rgba(196, 164, 71, 0.42);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.iletisim-page select {
+  appearance: none;
+  cursor: pointer;
+  padding-inline-end: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23C4A447' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+[dir="rtl"] .iletisim-page select { background-position: left 14px center; }
+.iletisim-page select option { background: #420B20; color: #fff; }
+.iletisim-page textarea { resize: vertical; min-height: 135px; line-height: 1.6; }
+
+.iletisim-page input:not([type="checkbox"]):focus,
+.iletisim-page select:focus,
+.iletisim-page textarea:focus {
+  outline: none;
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 2px rgba(196, 164, 71, 0.22);
+}
+
+.iletisim-page .field.err input,
+.iletisim-page .field.err textarea,
+.iletisim-page .field.err select { border-color: #F87171; }
+.iletisim-page .field .msg { font-size: 13px; color: #FCA5A5; margin-top: 6px; }
+.iletisim-page .count { position: absolute; inset-inline-end: 2px; bottom: -20px; font-size: 12px; color: var(--ink-soft); }
+
+.iletisim-page .check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--ink);
+  margin: 26px 0 24px;
+  font-weight: 400;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.iletisim-page .check.err { color: #FCA5A5; }
+.iletisim-page .check input {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--gold);
+  flex-shrink: 0;
+}
+.iletisim-page .check a { color: var(--gold-light); border-bottom: 1px solid var(--gold); }
+.iletisim-page .hp {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.iletisim-page .send {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #420B20, #600E2E);
+  color: #fff;
+  border: 1px solid rgba(196, 164, 71, 0.45);
+  border-radius: 10px;
+  padding: 13px 28px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.iletisim-page .send:hover {
+  background: linear-gradient(135deg, #2A0714, #420B20);
+  border-color: var(--gold);
+}
+.iletisim-page .send:disabled { opacity: 0.6; cursor: wait; }
+[dir="rtl"] .iletisim-page .send .arr { display: inline-block; transform: scaleX(-1); }
+.iletisim-page .status { margin: 16px 0 0; font-size: 14.5px; color: #FCA5A5; text-align: center; }
+
+.iletisim-page .done { text-align: center; padding: 36px 10px; }
+.iletisim-page .done img { width: 76px; height: 76px; box-shadow: none; }
+.iletisim-page .done h2 { margin: 16px 0 10px; }
+.iletisim-page .done p { color: var(--ink); max-width: 42ch; margin: 0 auto 24px; }
+.iletisim-page .done button {
+  background: none;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--gold-light);
+  cursor: pointer;
+  padding: 8px 20px;
+}
+
+/* 3. Altta Konu Bilgilendirme Kartları (3 Sütunlu Modern Kartlar) */
+.iletisim-topics-sec {
+  max-width: 980px;
+  margin: 44px auto 0;
+}
+
+.iletisim-topics-title {
+  text-align: center;
+  font-size: 20px;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+}
+
+.iletisim-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.topic-box {
+  background: rgba(66, 11, 32, 0.58);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.topic-box h3 {
+  font-size: 17px;
+  color: var(--head);
+  margin: 0 0 8px;
+}
+
+.topic-box p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .iletisim-channels {
+    grid-template-columns: 1fr;
+    max-width: 760px;
+  }
+  .iletisim-topics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .iletisim-page .card {
+    padding: 26px 20px;
+  }
+  .iletisim-page .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Aydınlatma metni sayfası */
+.iletisim-metin { max-width: 780px; padding: 12px 0 96px; }
+.iletisim-metin .prose {
+  background: rgba(96, 14, 46, 0.58);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px 36px;
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+.iletisim-metin .prose h2 { font-size: 23px; margin: 28px 0 10px; color: var(--gold-light); }
+.iletisim-metin .prose h2:first-child { margin-top: 0; }
+.iletisim-metin .prose h3 { font-size: 19px; margin: 22px 0 8px; color: var(--head); }
+.iletisim-metin .prose p { margin: 0 0 1.1em; color: var(--ink); }
+.iletisim-metin .prose a { color: var(--gold-light); border-bottom: 1px solid var(--gold); }
+.iletisim-metin .back {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--gold-light);
+  border-bottom: 1px solid var(--gold);
+  font-weight: 500;
+}

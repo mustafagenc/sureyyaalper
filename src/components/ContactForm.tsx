@@ -1,221 +1,292 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
+import Link from 'next/link'
+import { startTransition, useActionState, useState, useSyncExternalStore } from 'react'
 
-export default function ContactForm() {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        subject: '',
-        message: '',
-    });
+import { sendContact, type ContactState } from '@/app/(frontend)/[locale]/iletisim/actions'
+import { EPOSTA_RE, LIMITS, onKonu as hazirKonu, type Konu } from '@/lib/contact'
+import type { Iletisim } from '@/payload-types'
 
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+import { LOGO_SRC } from './logo'
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-    };
+type Fields = 'ad' | 'eposta' | 'konu' | 'mesaj' | 'onay'
+type Result = ContactState & { ad?: string; eposta?: string }
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setIsSubmitting(true);
+const noop = () => () => {}
 
-        try {
-            // Burada gerçek form gönderim logic'i olacak
-            // Şimdilik simulate ediyoruz
-            await new Promise((resolve) => setTimeout(resolve, 1000));
+let renderedAt = 0
+const getRenderedAt = () => renderedAt || (renderedAt = Date.now())
 
-            setSubmitStatus('success');
-            setFormData({ name: '', email: '', subject: '', message: '' });
-        } catch {
-            setSubmitStatus('error');
-        } finally {
-            setIsSubmitting(false);
-        }
+const fill = (tpl: string | null | undefined, vars: Record<string, string | number>) =>
+  Object.entries(vars).reduce((s, [k, v]) => s.split(`{${k}}`).join(String(v)), tpl ?? '')
 
-        // 3 saniye sonra status'u reset et
-        setTimeout(() => setSubmitStatus('idle'), 3000);
-    };
+export function ContactForm({
+  m,
+  locale,
+  konular,
+  aydinlatmaHref,
+}: {
+  m: NonNullable<Iletisim['metinler']>
+  locale: string
+  konular: Konu[]
+  aydinlatmaHref: string
+}) {
+  const [n, setN] = useState(0)
+  return (
+    <Inner
+      key={n}
+      m={m}
+      locale={locale}
+      konular={konular}
+      aydinlatmaHref={aydinlatmaHref}
+      onReset={() => setN((x) => x + 1)}
+    />
+  )
+}
 
+function Inner({
+  m,
+  locale,
+  konular,
+  aydinlatmaHref,
+  onReset,
+}: {
+  m: NonNullable<Iletisim['metinler']>
+  locale: string
+  konular: Konu[]
+  aydinlatmaHref: string
+  onReset: () => void
+}) {
+  const search = useSyncExternalStore(noop, () => location.search, () => '')
+  const t = useSyncExternalStore(noop, getRenderedAt, () => 0)
+
+  const params = new URLSearchParams(search)
+  const eser = params.get('eser')?.slice(0, 200) || null
+  const onKonu = hazirKonu(konular, { konu: params.get('konu'), eser })
+  const onMesaj = eser ? `${fill(m.eserHakkinda, { eser })}\n\n` : ''
+
+  const [konu, setKonu] = useState<string | null>(null)
+  const [mesaj, setMesaj] = useState<string | null>(null)
+  const [ad, setAd] = useState('')
+  const [eposta, setEposta] = useState('')
+  const [telefon, setTelefon] = useState('')
+  const [onay, setOnay] = useState(false)
+  const [errs, setErrs] = useState<Partial<Record<Fields, boolean>>>({})
+
+  const konuV = konu ?? onKonu
+  const mesajV = mesaj ?? onMesaj
+
+  const [state, formAction, pending] = useActionState<Result, FormData>(
+    async (prev, fd) => {
+      const r = await sendContact(prev, fd)
+      return {
+        ...r,
+        ad: String(fd.get('ad') ?? '').trim().split(/\s+/)[0],
+        eposta: String(fd.get('eposta') ?? '').trim(),
+      }
+    },
+    { status: 'idle' },
+  )
+
+  const bad = (f: Fields, v: string | boolean): boolean =>
+    f === 'eposta'
+      ? !EPOSTA_RE.test(String(v).trim()) || String(v).trim().length > LIMITS.eposta
+      : f === 'onay'
+        ? v !== true
+        : String(v).trim() === ''
+  const setErr = (f: Fields, v: string | boolean) => setErrs((e) => ({ ...e, [f]: bad(f, v) }))
+  const blur = (f: Fields) => (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    e.target.value && setErr(f, e.target.value)
+
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const values = { ad, eposta, konu: konuV, mesaj: mesajV, onay }
+    const next: Partial<Record<Fields, boolean>> = {}
+    let first: Fields | null = null
+    for (const f of ['ad', 'eposta', 'konu', 'mesaj', 'onay'] as const) {
+      next[f] = bad(f, values[f])
+      if (next[f] && !first) first = f
+    }
+    setErrs(next)
+    if (first) {
+      ;(e.currentTarget.elements.namedItem(first) as HTMLElement | null)?.focus()
+      return
+    }
+    const fd = new FormData(e.currentTarget)
+    startTransition(() => formAction(fd))
+  }
+
+  if (state.status === 'ok') {
     return (
-        <div
-            className="rounded-2xl p-8 shadow-md"
-            style={{
-                backgroundColor: 'rgba(96, 14, 46, 0.8)',
-                backdropFilter: 'blur(4px)',
-            }}
-        >
-            {submitStatus === 'success' && (
-                <div
-                    className="mb-6 rounded-lg border p-4"
-                    style={{
-                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                        borderColor: '#C4A447',
-                    }}
-                >
-                    <p style={{ color: '#C4A447' }}>
-                        Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapılacaktır.
-                    </p>
-                </div>
-            )}
-
-            {submitStatus === 'error' && (
-                <div
-                    className="mb-6 rounded-lg border p-4"
-                    style={{
-                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                        borderColor: '#EF4444',
-                    }}
-                >
-                    <p style={{ color: '#EF4444' }}>
-                        Mesaj gönderilirken bir hata oluştu. Lütfen tekrar deneyin.
-                    </p>
-                </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                    <label
-                        htmlFor="name"
-                        className="mb-2 block text-sm font-medium"
-                        style={{ color: '#C4A447' }}
-                    >
-                        Adınız Soyadınız *
-                    </label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        required
-                        value={formData.name}
-                        onChange={handleChange}
-                        className="w-full rounded-lg border px-4 py-3 text-white placeholder-gray-300 transition-colors focus:ring-2"
-                        style={
-                            {
-                                backgroundColor: 'rgba(96, 14, 46, 0.9)',
-                                borderColor: 'rgba(212, 175, 55, 0.5)',
-                                borderWidth: '1px',
-                                '--tw-ring-color': '#C4A447',
-                            } as React.CSSProperties
-                        }
-                        placeholder="Adınız ve soyadınız"
-                        disabled={isSubmitting}
-                    />
-                </div>
-
-                <div>
-                    <label
-                        htmlFor="email"
-                        className="mb-2 block text-sm font-medium"
-                        style={{ color: '#C4A447' }}
-                    >
-                        E-posta Adresiniz *
-                    </label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        required
-                        value={formData.email}
-                        onChange={handleChange}
-                        className="w-full rounded-lg border px-4 py-3 text-white placeholder-gray-300 transition-colors focus:ring-2"
-                        style={
-                            {
-                                backgroundColor: 'rgba(96, 14, 46, 0.9)',
-                                borderColor: 'rgba(212, 175, 55, 0.5)',
-                                borderWidth: '1px',
-                                '--tw-ring-color': '#C4A447',
-                            } as React.CSSProperties
-                        }
-                        placeholder="ornek@email.com"
-                        disabled={isSubmitting}
-                    />
-                </div>
-
-                <div>
-                    <label
-                        htmlFor="message"
-                        className="mb-2 block text-sm font-medium"
-                        style={{ color: '#C4A447' }}
-                    >
-                        Mesajınız *
-                    </label>
-                    <textarea
-                        id="message"
-                        name="message"
-                        rows={5}
-                        required
-                        value={formData.message}
-                        onChange={handleChange}
-                        className="w-full resize-none rounded-lg border px-4 py-3 text-white placeholder-gray-300 transition-colors focus:ring-2"
-                        style={
-                            {
-                                backgroundColor: 'rgba(96, 14, 46, 0.9)',
-                                borderColor: 'rgba(212, 175, 55, 0.5)',
-                                borderWidth: '1px',
-                                '--tw-ring-color': '#C4A447',
-                            } as React.CSSProperties
-                        }
-                        placeholder="Mesajınızı buraya yazın..."
-                        disabled={isSubmitting}
-                    ></textarea>
-                </div>
-
-                <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full rounded-lg px-6 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
-                    style={{
-                        background: 'linear-gradient(135deg, #420B20, #600E2E)',
-                        borderColor: '#C4A447',
-                    }}
-                    onMouseEnter={(e) => {
-                        if (!isSubmitting) {
-                            e.currentTarget.style.background =
-                                'linear-gradient(135deg, #2A0714, #420B20)';
-                        }
-                    }}
-                    onMouseLeave={(e) => {
-                        if (!isSubmitting) {
-                            e.currentTarget.style.background =
-                                'linear-gradient(135deg, #420B20, #600E2E)';
-                        }
-                    }}
-                >
-                    {isSubmitting ? (
-                        <div className="flex items-center justify-center">
-                            <svg
-                                className="mr-3 -ml-1 h-5 w-5 animate-spin text-white"
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                            >
-                                <circle
-                                    className="opacity-25"
-                                    cx="12"
-                                    cy="12"
-                                    r="10"
-                                    stroke="currentColor"
-                                    strokeWidth="4"
-                                ></circle>
-                                <path
-                                    className="opacity-75"
-                                    fill="currentColor"
-                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                                ></path>
-                            </svg>
-                            Gönderiliyor...
-                        </div>
-                    ) : (
-                        'Mesaj Gönder'
-                    )}
-                </button>
-            </form>
+      <section className="card" id="card">
+        <div className="done" role="status">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="logo-round" src={LOGO_SRC} alt="" />
+          <h2 className="gold-text">{m.formBasariBaslik}</h2>
+          <p>{fill(m.formBasariMetin, { ad: state.ad ?? '', eposta: state.eposta ?? '' })}</p>
+          <button type="button" onClick={onReset}>
+            {m.formYeniMesaj}
+          </button>
         </div>
-    );
+      </section>
+    )
+  }
+
+  const field = (f: Fields, msg: string | null | undefined) =>
+    errs[f] ? (
+      <div className="msg" id={`msg-${f}`} role="alert">
+        {msg}
+      </div>
+    ) : null
+  const aria = (f: Fields) => ({
+    'aria-invalid': errs[f] || undefined,
+    'aria-describedby': errs[f] ? `msg-${f}` : undefined,
+  })
+
+  return (
+    <section className="card" id="card">
+      <form action={formAction} onSubmit={onSubmit} noValidate>
+        <div className="card-head">
+          <h2 className="gold-text">{m.formBaslik}</h2>
+          {m.formAciklama && <p>{m.formAciklama}</p>}
+        </div>
+        <div className="row">
+          <div className={`field${errs.ad ? ' err' : ''}`}>
+            <label htmlFor="ad">{m.formAd}</label>
+            <input
+              id="ad"
+              name="ad"
+              autoComplete="name"
+              required
+              maxLength={LIMITS.ad}
+              value={ad}
+              onChange={(e) => {
+                setAd(e.target.value)
+                if (errs.ad) setErr('ad', e.target.value)
+              }}
+              onBlur={blur('ad')}
+              {...aria('ad')}
+            />
+            {field('ad', m.formAdHata)}
+          </div>
+          <div className={`field${errs.eposta ? ' err' : ''}`}>
+            <label htmlFor="eposta">{m.formEposta}</label>
+            <input
+              id="eposta"
+              name="eposta"
+              type="email"
+              autoComplete="email"
+              required
+              value={eposta}
+              onChange={(e) => {
+                setEposta(e.target.value)
+                if (errs.eposta) setErr('eposta', e.target.value)
+              }}
+              onBlur={blur('eposta')}
+              {...aria('eposta')}
+            />
+            {field('eposta', m.formEpostaHata)}
+          </div>
+        </div>
+        <div className="row">
+          <div className={`field${errs.konu ? ' err' : ''}`}>
+            <label htmlFor="konu">{m.formKonu}</label>
+            <select
+              id="konu"
+              name="konu"
+              required
+              value={konuV}
+              onChange={(e) => {
+                setKonu(e.target.value)
+                if (errs.konu) setErr('konu', e.target.value)
+              }}
+              {...aria('konu')}
+            >
+              <option value="">{m.formKonuSec}</option>
+              {konular.map((k) => (
+                <option key={k.ad} value={k.ad}>
+                  {k.ad}
+                </option>
+              ))}
+            </select>
+            {field('konu', m.formKonuHata)}
+          </div>
+          <div className="field">
+            <label htmlFor="telefon">
+              {m.formTelefon} <span className="opt">{m.formIstegeBagli}</span>
+            </label>
+            <input
+              id="telefon"
+              name="telefon"
+              type="tel"
+              autoComplete="tel"
+              maxLength={LIMITS.telefon}
+              value={telefon}
+              onChange={(e) => setTelefon(e.target.value)}
+            />
+          </div>
+        </div>
+        <div className={`field${errs.mesaj ? ' err' : ''}`} style={{ marginTop: 4 }}>
+          <label htmlFor="mesaj">{m.formMesaj}</label>
+          <textarea
+            id="mesaj"
+            name="mesaj"
+            maxLength={LIMITS.mesaj}
+            required
+            value={mesajV}
+            onChange={(e) => {
+              setMesaj(e.target.value)
+              if (errs.mesaj) setErr('mesaj', e.target.value)
+            }}
+            onBlur={blur('mesaj')}
+            {...aria('mesaj')}
+          />
+          {field('mesaj', m.formMesajHata)}
+          <span className="count" aria-hidden="true">
+            {fill(m.formSayac, { n: mesajV.length, max: LIMITS.mesaj })}
+          </span>
+        </div>
+        <input type="hidden" name="t" value={t} />
+        <input type="hidden" name="locale" value={locale} />
+        <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
+        <label className={`check${errs.onay ? ' err' : ''}`}>
+          <input
+            type="checkbox"
+            name="onay"
+            required
+            checked={onay}
+            onChange={(e) => {
+              setOnay(e.target.checked)
+              if (errs.onay) setErr('onay', e.target.checked)
+            }}
+            {...aria('onay')}
+          />
+          <span>
+            {m.formOnay} <Link href={aydinlatmaHref}>{m.formAydinlatma}</Link>
+            {errs.onay && (
+              <>
+                {' '}
+                <b id="msg-onay" role="alert">
+                  {m.formOnayHata}
+                </b>
+              </>
+            )}
+          </span>
+        </label>
+        <button className="send" type="submit" disabled={pending}>
+          {pending ? m.formGonderiliyor : m.formGonder} <span className="arr" aria-hidden="true">→</span>
+        </button>
+        {state.status === 'error' && (
+          <p className="status" role="alert">
+            {m.formHata}
+          </p>
+        )}
+        {state.status === 'unavailable' && (
+          <p className="status" role="alert">
+            {m.formKullanilamaz}
+          </p>
+        )}
+      </form>
+    </section>
+  )
 }
